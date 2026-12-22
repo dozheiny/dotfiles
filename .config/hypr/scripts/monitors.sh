@@ -28,7 +28,7 @@ apply() {
         hyprctl keyword monitor "eDP-1, disable"
         # waybar hangs for good (40% CPU, and as much in Hyprland) if an output goes
         # away while it maps a bar there, which the config reload flash always does
-        pkill -x waybar && hyprctl dispatch exec waybar
+        pkill -x waybar   # bar.sh starts it again
     else
         hyprctl keyword monitor "$panel_rule"
     fi

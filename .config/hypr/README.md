@@ -104,19 +104,31 @@ The volume, microphone, brightness and media keys work too, also while locked.
 ## Diana
 
 A tiny android who lives in the bottom right corner, a fan-made companion inspired by
-Pragmata. Left click to talk, right click to hack, middle click for chess.
+Pragmata. Left click to talk and pick a game, right click to make her disappear.
+Her hologram kitty sits next to her: click it to pet it. It naps, chases a butterfly now and
+then, and dances along.
 
-- **Hacking:** steer to ◎ before the time runs out, collect every ◆ for a perfect run, avoid
-  the ✕ firewalls. Going back one cell undoes a step.
-- **Chess:** find the best move, with the mouse or with arrows and Enter. `H` gives a hint:
-  first the piece, then the square. Your rating picks the next puzzle: +40 for a clean solve,
-  -20 with hints or mistakes. 427 puzzles from [Lichess](https://database.lichess.org) (CC0).
+- **Hacking:** reach ◎ before the time runs out, collect every ◆ for a perfect run, avoid the
+  ✕ firewalls. Use the arrows, or drag. The clock starts with your first move. `Backspace`
+  or right click undoes a step, `R` starts over, `N` gives a new grid.
+- **Chess:** find the best move. Drag or click a piece, or use the arrows and Enter. `H` gives
+  a hint (piece, square, then the solution), `S` shows the solution, `N` skips. Your rating
+  picks the next puzzle: +40 for a clean solve, -20 with help or mistakes, skipping is free.
+  427 puzzles from [Lichess](https://database.lichess.org) (CC0).
 
 `Tab` switches between the two, `Esc` leaves.
 
-She comments on apps you open, a busy CPU, the battery and long sessions, and stays quiet
-during do not disturb. Her lines are at the top of `diana/diana.py`. From a terminal:
-`diana.py say "hello"`. To keep her from starting at login, remove her `exec-once` line.
+She reacts to what you do: apps you open, commands in the terminal (`git push`, `docker`,
+`sudo`...), file types in your editor, 25 minutes of focus, too much window hopping, a busy
+CPU, the battery, and coming back after a lock. While Claude Code works she thinks along,
+and she dances when it stops and it's your turn, or tells you after you unlock the screen.
+Click her six times quickly and she gets dizzy. From a terminal, `diana.py dance`
+makes her dance and `diana.py say "hello"` makes her talk. To keep her from starting at login,
+remove her `exec-once` line.
+
+She learns this from window titles, `/proc/stat`, the battery and whether hyprlock runs.
+Nothing leaves the computer, and only the puzzle records are stored. She is quiet during
+do not disturb. All her lines are in `diana/lines.py`, so add your own.
 
 ## Files
 
@@ -127,13 +139,14 @@ during do not disturb. Her lines are at the top of `diana/diana.py`. From a term
 | `hypridle.conf` | Dim at 2.5 min, lock at 5, screen off at 5.5, suspend at 15 on battery only |
 | `hyprlock.conf`, `hyprpaper.conf` | Lock screen, wallpaper |
 | `install-deps.sh` | Installs the packages this setup uses (Ubuntu) |
-| `diana/diana.py` | Diana. `look.py` draws her, `chessboard.py` knows the chess rules, `puzzles.txt` has the puzzles |
+| `diana/diana.py` | Diana. `look.py` draws her, `kitty.py` her kitty, `panels.py` has the two games, `lines.py` everything she says, `senses.py` what she notices, `chessboard.py` knows the chess rules, `puzzles.txt` has the puzzles |
 | `shaders/crt.frag` | The CRT effect. Static, so it doesn't force constant redraws |
 
 | Script | Purpose |
 |---|---|
 | `keys.sh` | The `Super + /` list. `keys.sh --print` prints it in a terminal |
 | `windows.sh` | Window switcher |
+| `bar.sh` | Runs waybar and restarts it after a crash |
 | `focus-mode.sh`, `zoom.sh`, `crt.sh` | Toggles for the keys above |
 | `notifications.sh` | Notification history, also opened by the bell in the bar |
 | `dnd.sh` | Do not disturb, and the bell in the bar (right click it) |
