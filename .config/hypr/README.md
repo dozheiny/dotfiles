@@ -136,9 +136,9 @@ do not disturb. All her lines are in `diana/lines.py`, so add your own.
 |---|---|
 | `hyprland.conf` | Main config: monitors, autostart, look, input, keybindings, window rules |
 | `colors.conf` | Color palette (`$accent`, `$bg`, ...) |
-| `wallpaper/` | The wallpaper, and `draw.py`, which draws it: `draw.py OUT.png [WIDTH]` |
+| `wallpaper/` | The wallpaper, and `draw.py`, which draws it: `draw.py OUT.png [WIDTH]`. `snow-night-lock.jpg` is a smaller copy that loads faster, for the lock screen |
 | `hypridle.conf` | Dim at 2.5 min, lock at 5, screen off at 5.5, suspend at 15 on battery only |
-| `hyprlock.conf`, `hyprpaper.conf` | Lock screen, wallpaper |
+| `hyprlock.conf`, `hyprpaper.conf` | Lock screen, wallpaper. The lock screen also shows whether Claude is done, the battery, and a line from Diana (`"lock"` in `diana/lines.py`) |
 | `install-deps.sh` | Installs the packages this setup uses (Ubuntu) |
 | `diana/diana.py` | Diana. `look.py` draws her, `kitty.py` her kitty, `panels.py` has the two games, `lines.py` everything she says, `senses.py` what she notices, `chessboard.py` knows the chess rules, `puzzles.txt` has the puzzles |
 | `shaders/crt.frag` | The CRT effect. Static, so it doesn't force constant redraws |
@@ -148,6 +148,8 @@ do not disturb. All her lines are in `diana/lines.py`, so add your own.
 | `keys.sh` | The `Super + /` list. `keys.sh --print` prints it in a terminal |
 | `windows.sh` | Window switcher |
 | `bar-feed.py` | The bar's Claude star and song. The star turns while Claude Code works, says "Your turn" when it stops, and a click goes to its window (or starts Claude) |
+| `idle-sleep.sh` | Sleep when idle on battery, but not while Claude Code works (unless the battery is at 20% or less) |
+| `clock.sh` | The time for the lock screen, in the timezone set in the waybar config |
 | `bar.sh` | Runs waybar and restarts it after a crash |
 | `focus-mode.sh`, `zoom.sh`, `crt.sh` | Toggles for the keys above |
 | `notifications.sh` | Notification history, also opened by the bell in the bar |

@@ -4,11 +4,14 @@
 bar-feed.py claude → a star that turns while Claude Code works in a terminal
 bar-feed.py go     → jump to Claude's window, or start Claude if there is none
 bar-feed.py music  → the song that is playing
+bar-feed.py status → one line about Claude for the lock screen
+bar-feed.py diana  → something Diana says on the lock screen
 """
-import html, json, os, select, socket, subprocess, sys, time
+import html, json, os, random, select, socket, subprocess, sys, time
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.realpath(__file__)), "../diana"))
+from lines import LINES
 from senses import claude_state
 
 TERMINALS = ("kitty", "dropdown-term", "alacritty", "foot")
@@ -85,6 +88,16 @@ def go():
     subprocess.run(["hyprctl", "-q", "dispatch", "focuswindow", "address:" + found[0]["address"]])
 
 
+def status():
+    states = [claude_state(c["title"]) for c in clients()]
+    if "working" in states: print("✻  Claude is still working")
+    elif "stopped" in states: print("✻  Claude is waiting for you")
+    else: print()
+
+
+def diana(): print(html.escape(random.choice(LINES["lock"])))
+
+
 def music():
     player = subprocess.Popen(["playerctl", "-F", "metadata", "--format", "{{status}}\t{{title}}\t{{artist}}\t{{playerName}}"],
                               stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
@@ -102,5 +115,5 @@ def music():
 
 
 if __name__ == "__main__":
-    try: {"claude": claude, "go": go, "music": music}[sys.argv[1]]()
+    try: {"claude": claude, "go": go, "music": music, "status": status, "diana": diana}[sys.argv[1]]()
     except (BrokenPipeError, KeyboardInterrupt): os._exit(0)
