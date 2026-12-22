@@ -7,6 +7,7 @@ HAIR = [(.97, .92, .76), (.88, .80, .60), (.70, .60, .41)]        # ash blonde: 
 SKIN, SKIN_D, BLUSH = (1, .90, .84), (.93, .75, .68), (.96, .55, .52)
 BLUE = [(.30, .50, 1), (.12, .28, .90), (.06, .14, .58)]           # quilted jacket
 DARK = (.17, .15, .20)
+IRIS, RIM = ((.80, .88, .82), (.36, .50, .48)), (.20, .28, .30)      # soft grey-green: center, edge, outline
 
 
 def oval(c, x, y, rx, ry):
@@ -121,10 +122,10 @@ def face(c, mood, closed):
         wide = 1.12 if mood == "panic" else 1
         c.save(); oval(c, x, y, 7.8 * wide, 9 * wide); c.clip()
         c.rectangle(x - 12, y - 12, 24, 24); fill(c, (1, 1, 1))
-        r = 3.6 if mood == "panic" else 6.7
-        inner, outer = ((.75, 1, 1), (.05, .62, .95)) if mood == "hack" else ((.62, .93, .80), (.10, .42, .42))
+        r = 3.6 if mood == "panic" else 6.0
+        inner, outer = ((.75, 1, 1), (.05, .62, .95)) if mood == "hack" else IRIS
         c.set_source(shade("round", (x, y + 4, .5, x, y + .5, r + 1.6), (0, inner), (1, outer))); c.arc(x, y + .5, r + 1.2, 0, 7); c.fill()
-        c.arc(x, y + .5, r + 1.2, 0, 7); line(c, (.04, .2, .25), 1)
+        c.arc(x, y + .5, r + 1.2, 0, 7); line(c, RIM, 1)
         oval(c, x, y + .5, r * .42, r * .52); fill(c, (.02, .08, .12))
         if mood == "hack":                                           # a scanning ring inside the iris
             c.new_sub_path(); c.arc(x, y + .5, r * .75, time.time() * 4, time.time() * 4 + 4.2); line(c, WHITE, 1)
