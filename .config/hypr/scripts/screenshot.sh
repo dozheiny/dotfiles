@@ -22,5 +22,12 @@ esac
 
 if [[ -f $file ]]; then
     wl-copy <"$file"
-    notify-send -a screenshot -i "$file" "Screenshot saved" "Copied to clipboard"
+    # Waits for a click on the popup, then opens what was asked for.
+    # dunstify, because notify-send 0.8.8 thinks dunst can't do actions.
+    case $(dunstify -a screenshot -i "$file" -A default,Open -A edit,Annotate -A folder,"Show in folder" \
+        "Screenshot saved" "Copied to clipboard. Click to open") in
+        default) xdg-open "$file" ;;
+        edit)    swappy -f "$file" ;;
+        folder)  nautilus --select "$file" ;;
+    esac
 fi

@@ -42,6 +42,7 @@
 
 # Secrets and per-machine state, in any allowed folder
 *.bak*
+__pycache__/
 .config/fish/fish_variables
 .config/fish/conf.d/local.fish
 .config/fish/conf.d/gapcode.fish

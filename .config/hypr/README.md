@@ -69,7 +69,8 @@ New windows open as tabs while a tab group is focused.
 | `Super + M` | Power menu |
 | `Super + Shift + M` | Log out immediately |
 | `Super + Shift + W` | Restart the bar |
-| `Super + N` | Show the last notification again |
+| `Super + N` | Notification history: Enter shows one again |
+| `Super + A` | Buttons and links of the newest notification |
 | `Super + Shift + N` | Close all notifications |
 | `Super + Alt + N` | Do not disturb |
 | `Super + Space` | Switch the keyboard between EN and FA |
@@ -85,6 +86,9 @@ New windows open as tabs while a tab group is focused.
 | `Super + =` / `Super + -` | Zoom in / out |
 | `Super + F1` | Focus mode: no animations, blur, shadows, gaps or notifications |
 | `Super + F2` | Retro CRT screen |
+| `Super + F3` | Call Diana, or send her away |
+| `Super + H` | Hack something with Diana |
+| `Super + Shift + H` | Chess puzzle with Diana |
 
 The volume, microphone, brightness and media keys work too, also while locked.
 
@@ -97,6 +101,23 @@ The volume, microphone, brightness and media keys work too, also while locked.
 | 3 fingers up | Window switcher |
 | 4 fingers up | Maximize |
 
+## Diana
+
+A tiny android who lives in the bottom right corner, a fan-made companion inspired by
+Pragmata. Left click to talk, right click to hack, middle click for chess.
+
+- **Hacking:** steer to ◎ before the time runs out, collect every ◆ for a perfect run, avoid
+  the ✕ firewalls. Going back one cell undoes a step.
+- **Chess:** find the best move, with the mouse or with arrows and Enter. `H` gives a hint:
+  first the piece, then the square. Your rating picks the next puzzle: +40 for a clean solve,
+  -20 with hints or mistakes. 427 puzzles from [Lichess](https://database.lichess.org) (CC0).
+
+`Tab` switches between the two, `Esc` leaves.
+
+She comments on apps you open, a busy CPU, the battery and long sessions, and stays quiet
+during do not disturb. Her lines are at the top of `diana/diana.py`. From a terminal:
+`diana.py say "hello"`. To keep her from starting at login, remove her `exec-once` line.
+
 ## Files
 
 | File | Purpose |
@@ -106,6 +127,7 @@ The volume, microphone, brightness and media keys work too, also while locked.
 | `hypridle.conf` | Dim at 2.5 min, lock at 5, screen off at 5.5, suspend at 15 on battery only |
 | `hyprlock.conf`, `hyprpaper.conf` | Lock screen, wallpaper |
 | `install-deps.sh` | Installs the packages this setup uses (Ubuntu) |
+| `diana/diana.py` | Diana. `look.py` draws her, `chessboard.py` knows the chess rules, `puzzles.txt` has the puzzles |
 | `shaders/crt.frag` | The CRT effect. Static, so it doesn't force constant redraws |
 
 | Script | Purpose |
@@ -113,7 +135,8 @@ The volume, microphone, brightness and media keys work too, also while locked.
 | `keys.sh` | The `Super + /` list. `keys.sh --print` prints it in a terminal |
 | `windows.sh` | Window switcher |
 | `focus-mode.sh`, `zoom.sh`, `crt.sh` | Toggles for the keys above |
-| `dnd.sh` | Do not disturb, and its icon in the bar |
+| `notifications.sh` | Notification history, also opened by the bell in the bar |
+| `dnd.sh` | Do not disturb, and the bell in the bar (right click it) |
 | `cat.sh` | The bar cat: naps, hunts or panics with CPU load, begs for the charger at 20, 10 and 5% |
 | `monitors.sh` | Turns the laptop panel on or off depending on what is connected |
 | `clipboard.sh`, `osd.sh`, `screenshot.sh` | Clipboard history, volume and brightness popups, screenshots |

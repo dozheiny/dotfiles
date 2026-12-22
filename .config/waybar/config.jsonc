@@ -78,9 +78,10 @@
   "custom/dnd": {
     "exec": "~/.config/hypr/scripts/dnd.sh status",
     "return-type": "json",
-    "interval": "once",
+    "interval": 10,
     "signal": 8,
-    "on-click": "~/.config/hypr/scripts/dnd.sh toggle"
+    "on-click": "~/.config/hypr/scripts/notifications.sh",
+    "on-click-right": "~/.config/hypr/scripts/dnd.sh toggle"
   },
 
   "idle_inhibitor": {

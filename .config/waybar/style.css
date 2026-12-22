@@ -97,6 +97,6 @@ tooltip label { color: @fg; padding: 4px; }
 #custom-cat.busy { color: @yellow; }
 #custom-cat.panic,
 #custom-cat.hungry { color: @red; }
-#custom-dnd { color: @yellow; }
+#custom-dnd.paused { color: @yellow; }
 #idle_inhibitor { color: @muted; }
 #idle_inhibitor.activated { color: @accent; }
