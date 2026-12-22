@@ -1,7 +1,7 @@
 configuration {
     modi: "drun,run,window";
     show-icons: true;
-    icon-theme: "Yaru-prussiangreen-dark";
+    icon-theme: "Yaru-blue-dark";
     drun-display-format: "{name}";
     display-drun: "";
     display-run: "";
@@ -15,11 +15,11 @@ configuration {
 }
 
 * {
-    bg:      #0e1416e6;
-    surface: #182226;
-    fg:      #dbe5e7;
-    muted:   #6b7f86;
-    accent:  #5ec4b6;
+    bg:      #14181bf0;
+    surface: #20262a;
+    fg:      #e4ebee;
+    muted:   #8a979e;
+    accent:  #9cc3d5;
 
     font: "Ubuntu Sans 12";
     background-color: transparent;
@@ -31,7 +31,7 @@ window {
     location: center;
     anchor: center;
     border: 1px;
-    border-color: #dbe5e724;
+    border-color: #e4ebee1a;
     border-radius: 16px;
     background-color: @bg;
 }
@@ -75,8 +75,8 @@ element {
 
 element selected.normal,
 element selected.active {
-    background-color: #5ec4b626;
-    text-color: @accent;
+    background-color: @accent;
+    text-color: #14181b;
 }
 
 element-icon { size: 24px; }

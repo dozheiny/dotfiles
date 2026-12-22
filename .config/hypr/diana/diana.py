@@ -22,7 +22,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True          # keeps __pycache__ out of the dotfiles
 import kitty, look
 from look import fill
-from panels import INK, TEAL, ChessPanel, HackPanel, button, inside, rounded, text
+from panels import ICE, INK, ChessPanel, HackPanel, button, inside, rounded, text
 import panels
 from lines import APPS, LINES
 from senses import Senses
@@ -45,9 +45,9 @@ def draw_bubble(c, message, choices, mouse):
     w, h = text(c, message, 0, 0, 11.5, None, 250); w = max(w, 184 if choices else 0)
     bw, bh = w + 30, h + 22 + (40 if choices else 0)
     x, y = min(SPRITE[0] - bw / 2, W - bw - 8), SPRITE[1] - look.HEIGHT - 14 - bh
-    c.new_path(); c.move_to(SPRITE[0] - 8, y + bh - 1); c.line_to(SPRITE[0], y + bh + 9); c.line_to(SPRITE[0] + 8, y + bh - 1); fill(c, TEAL)
+    c.new_path(); c.move_to(SPRITE[0] - 8, y + bh - 1); c.line_to(SPRITE[0], y + bh + 9); c.line_to(SPRITE[0] + 8, y + bh - 1); fill(c, ICE)
     rounded(c, x, y, bw, bh, 14); c.set_source_rgba(*INK, .95); c.fill_preserve()
-    c.set_source_rgba(*TEAL, .8); c.set_line_width(1.5); c.stroke()
+    c.set_source_rgba(*ICE, .8); c.set_line_width(1.5); c.stroke()
     text(c, message, x + 15, y + 11, 11.5, width=w + 1)      # exact width, or right-to-left text escapes
     rects = {}
     for i, (kind, label) in enumerate((("hack", "Hack"), ("chess", "Chess")) if choices else ()):

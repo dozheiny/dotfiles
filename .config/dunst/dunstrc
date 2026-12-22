@@ -20,14 +20,14 @@
     horizontal_padding = 16
     text_icon_padding = 14
     frame_width = 1
-    frame_color = "#dbe5e724"
+    frame_color = "#e4ebee1a"
     separator_color = frame
-    corner_radius = 12
+    corner_radius = 11
     sort = yes
 
     font = Ubuntu Sans, Vazirmatn 11
     markup = full
-    format = "<span size='small' foreground='#5ec4b6'>%a</span>\n<b>%s</b>\n<span foreground='#b8c4c7'>%b</span>"
+    format = "<span size='small' foreground='#9cc3d5'>%a</span>\n<span font_family='Noto Serif, Vazirmatn' size='large'><b>%s</b></span>\n<span foreground='#b9c5cb'>%b</span>"
     alignment = left
     vertical_alignment = center
     ellipsize = end
@@ -35,7 +35,7 @@
     show_age_threshold = 60
     show_indicators = no
 
-    icon_theme = Yaru-prussiangreen-dark, Yaru
+    icon_theme = Yaru-blue-dark, Yaru
     enable_recursive_icon_lookup = true
     icon_position = left
     icon_corner_radius = 8
@@ -56,20 +56,20 @@
     browser = /usr/bin/xdg-open
 
 [urgency_low]
-    background = "#0e1416cc"
-    foreground = "#b8c4c7"
-    highlight = "#5ec4b6, #7fb4e0"
+    background = "#14181be6"
+    foreground = "#b9c5cb"
+    highlight = "#9cc3d5, #dcebf1"
     timeout = 4
 
 [urgency_normal]
-    background = "#0e1416cc"
-    foreground = "#dbe5e7"
-    highlight = "#5ec4b6, #7fb4e0"
+    background = "#14181be6"
+    foreground = "#e4ebee"
+    highlight = "#9cc3d5, #dcebf1"
     timeout = 8
 
 [urgency_critical]
-    background = "#1f1416cc"
-    foreground = "#dbe5e7"
+    background = "#341c20e6"
+    foreground = "#e4ebee"
     frame_color = "#e5737a"
     highlight = "#e5737a"
     timeout = 0
@@ -84,7 +84,7 @@
 # Screenshot thumbnail: big enough to recognise the capture
 [screenshot]
     appname = screenshot
-    format = "<b>%s</b>\n<span size='small' foreground='#6b7f86'>%b</span>"
+    format = "<span font_family='Noto Serif, Vazirmatn' size='large'><b>%s</b></span>\n<span size='small' foreground='#8a979e'>%b</span>"
     icon_position = top
     max_icon_size = 260
 
@@ -98,4 +98,4 @@
     history_ignore = yes
 [cat]
     appname = cat
-    format = "<span size='small' foreground='#e8c27a'>the cat</span>\n<b>%s</b>\n%b"
+    format = "<span size='small' foreground='#e3c078'>the cat</span>\n<span font_family='Noto Serif, Vazirmatn' size='large'><b>%s</b></span>\n%b"

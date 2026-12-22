@@ -136,6 +136,7 @@ do not disturb. All her lines are in `diana/lines.py`, so add your own.
 |---|---|
 | `hyprland.conf` | Main config: monitors, autostart, look, input, keybindings, window rules |
 | `colors.conf` | Color palette (`$accent`, `$bg`, ...) |
+| `wallpaper/` | The wallpaper, and `draw.py`, which draws it: `draw.py OUT.png [WIDTH]` |
 | `hypridle.conf` | Dim at 2.5 min, lock at 5, screen off at 5.5, suspend at 15 on battery only |
 | `hyprlock.conf`, `hyprpaper.conf` | Lock screen, wallpaper |
 | `install-deps.sh` | Installs the packages this setup uses (Ubuntu) |
@@ -146,6 +147,7 @@ do not disturb. All her lines are in `diana/lines.py`, so add your own.
 |---|---|
 | `keys.sh` | The `Super + /` list. `keys.sh --print` prints it in a terminal |
 | `windows.sh` | Window switcher |
+| `bar-feed.py` | The bar's Claude star and song. The star turns while Claude Code works, says "Your turn" when it stops, and a click goes to its window (or starts Claude) |
 | `bar.sh` | Runs waybar and restarts it after a crash |
 | `focus-mode.sh`, `zoom.sh`, `crt.sh` | Toggles for the keys above |
 | `notifications.sh` | Notification history, also opened by the bell in the bar |
@@ -155,6 +157,10 @@ do not disturb. All her lines are in `diana/lines.py`, so add your own.
 | `clipboard.sh`, `osd.sh`, `screenshot.sh` | Clipboard history, volume and brightness popups, screenshots |
 
 ## Changing things
+
+**Colors.** A snowy night everywhere: background `#14181b`, text `#e4ebee`, ice blue accent `#9cc3d5`. Each program keeps its own copy:
+`colors.conf` and `hyprlock.conf` here, `waybar/style.css`, `dunst/dunstrc`, `rofi/config.rasi`, `wlogout/style.css`,
+`kitty/snow.conf` (used in Hyprland only) and `diana/panels.py`. Apps get the closest system theme, Yaru blue (set in `hyprland.conf`).
 
 Bind with `bindd`, which takes a description, so the shortcut shows up in `Super + /`.
 Descriptions can't contain commas:

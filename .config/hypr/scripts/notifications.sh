@@ -15,7 +15,7 @@ rows=$(jq -rj --argjson now "$(awk '{print int($1)}' /proc/uptime)" '
         elif . < 3600 then "\(. / 60 | floor)m ago"
         elif . < 86400 then "\(. / 3600 | floor)h ago"
         else "\(. / 86400 | floor)d ago" end;
-    .[] | "<span font_family=\"Ubuntu Sans\"><b>\(.summary.data | clean | .[:60] | esc)</b>  <span size=\"small\" foreground=\"#6b7f86\">\(.appname.data | esc), \(ago)</span>\n<span size=\"small\">\(.body.data | clean | .[:90] | esc)</span></span>\u000f"' <<<"$history")
+    .[] | "<span font_family=\"Ubuntu Sans\"><b>\(.summary.data | clean | .[:60] | esc)</b>  <span size=\"small\" foreground=\"#8a979e\">\(.appname.data | esc), \(ago)</span>\n<span size=\"small\">\(.body.data | clean | .[:90] | esc)</span></span>\u000f"' <<<"$history")
 
 i=$(printf '%s%s' "$rows" "<span foreground='#e5737a'>Clear all</span>" |
     rofi -dmenu -i -markup-rows -sep '\x0f' -eh 2 -format i -p $'\uf0f3 ' \

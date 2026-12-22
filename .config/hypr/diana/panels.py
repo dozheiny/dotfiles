@@ -11,8 +11,8 @@ from lines import TARGETS
 from look import fill, oval
 
 W, H = 440, 520
-INK, TEXT, DIM, TILE = (.055, .08, .09), (.90, .94, .95), (.60, .68, .70), (.14, .20, .23)
-TEAL, BLUE, RED, YELLOW = (.37, .77, .71), (.5, .7, .88), (.9, .45, .48), (.91, .76, .48)
+INK, TEXT, DIM, TILE = (.078, .094, .106), (.89, .92, .93), (.56, .61, .64), (.135, .16, .18)
+ICE, GOOD, SNOW, RED, YELLOW = (.61, .765, .835), (.56, .76, .62), (.80, .89, .93), (.90, .45, .48), (.89, .75, .47)
 DIRS = {"Left": (-1, 0), "Right": (1, 0), "Up": (0, -1), "Down": (0, 1)}
 ENTER = ("Return", "KP_Enter", "space")
 
@@ -46,12 +46,12 @@ def inside(rect, x, y): return rect[0] <= x < rect[0] + rect[2] and rect[1] <= y
 
 def button(c, rect, label, key="", hover=False, main=False):
     x, y, w, h = rect
-    rounded(c, x, y, w, h, h / 2); fill(c, TEAL if main else (.20, .28, .32) if hover else TILE)
+    rounded(c, x, y, w, h, h / 2); fill(c, ICE if main else (.20, .235, .26) if hover else TILE)
     if hover and main: rounded(c, x, y, w, h, h / 2); fill(c, (1, 1, 1), .2)
     lw, lh = text(c, label, 0, 0, 10, None, bold=main); kw = text(c, key, 0, 0, 8, None)[0] if key else -6
     left = x + (w - lw - kw - 6) / 2
     text(c, label, left, y + (h - lh) / 2, 10, INK if main else TEXT, bold=main)
-    if key: text(c, key, left + lw + 6, y + (h - lh) / 2 + 2.5, 8, (.1, .3, .28) if main else DIM)
+    if key: text(c, key, left + lw + 6, y + (h - lh) / 2 + 2.5, 8, (.10, .24, .30) if main else DIM)
 
 
 # ── The hacking grid ────────────────────────────────────────────────────────
@@ -108,7 +108,7 @@ class Panel:
         rounded(c, 16, 12, 184, 28, 14); fill(c, TILE)
         for i, (kind, label) in enumerate((("hack", "Hacking"), ("chess", "Chess"))):
             rect = (16 + i * 92, 12, 92, 28); on = kind == self.kind
-            if on: rounded(c, *rect, 14); fill(c, BLUE)
+            if on: rounded(c, *rect, 14); fill(c, ICE)
             text(c, label, rect[0] + 46, 17.5, 10, INK if on else TEXT if inside(rect, *self.mouse) else DIM, bold=on, align=.5)
             if not on: self.hot.append((rect, lambda k=kind: self.host.open(k)))
         rect = (W - 44, 12, 28, 28)
@@ -194,10 +194,10 @@ class HackPanel(Panel):
     # -- drawing
     def draw(self, c):
         b, now = self.board, time.time(); s = self.SIZE / b.n
-        self.frame(c, {"win": TEAL, "lose": RED}.get(self.result, BLUE))
+        self.frame(c, {"win": GOOD, "lose": RED}.get(self.result, ICE))
         text(c, f"Hacking {b.target}", 20, 50, 13, bold=True)
         text(c, f"Level {b.level}  ·  best {self.best}  ·  bonus {len(b.got)}/{len(b.nodes)}", 20, 73, 9.5, DIM)
-        share = self.left / b.limit; hurry = RED if share < .3 else TEAL
+        share = self.left / b.limit; hurry = RED if share < .3 else GOOD
         text(c, f"{self.left:.0f} s" if self.started else "starts when you move", W - 20, 73, 9.5, hurry if self.started else DIM, align=1)
         rounded(c, 20, 96, W - 40, 6, 3); fill(c, TILE)
         if share > .02: rounded(c, 20, 96, (W - 40) * share, 6, 3); fill(c, hurry)
@@ -207,8 +207,8 @@ class HackPanel(Panel):
             px, py = at(cell); m = 3; box = (px + m, py + m, s - 2 * m, s - 2 * m, 9); mark, tint = "", TEXT
             color, a = TILE, 1
             if cell in b.walls: color, a, mark, tint = RED, .22, "✕", RED
-            elif cell == b.goal: color, mark, tint = TEAL, "◎", INK
-            elif cell in b.trail: color, a = BLUE, .40
+            elif cell == b.goal: color, mark, tint = GOOD, "◎", INK
+            elif cell in b.trail: color, a = SNOW, .40
             if cell in b.nodes: mark, tint = "◆", YELLOW if cell not in b.trail else TEXT
             rounded(c, *box); fill(c, color, a)
             if cell in options:                                   # where you can go next
@@ -220,19 +220,19 @@ class HackPanel(Panel):
             for i, cell in enumerate(cells): px, py = at(cell); (c.line_to if i else c.move_to)(px + s / 2, py + s / 2)
             c.set_line_join(1); c.set_line_cap(1); c.set_source_rgba(*color, alpha); c.set_line_width(width); c.stroke()
         if self.result == "lose": trail(b.route, YELLOW, .8, 4)       # how it could have gone
-        trail(b.trail, BLUE, 1, 6)
+        trail(b.trail, SNOW, 1, 6)
         px, py = at(b.trail[-1]); oval(c, px + s / 2, py + s / 2, 10, 10); fill(c, (1, 1, 1))
-        oval(c, px + s / 2, py + s / 2, 5, 5); fill(c, BLUE)
+        oval(c, px + s / 2, py + s / 2, 5, 5); fill(c, SNOW)
         if self.result:
             win = self.result == "win"
             note = ("perfect run" if b.got == b.nodes else f"{len(b.got)} of {len(b.nodes)} bonus") + f", {self.left:.0f} s left" if win else "the yellow line was one way in"
-            head = "ACCESS GRANTED" if win else "LOCKED OUT"; tone = TEAL if win else RED
+            head = "ACCESS GRANTED" if win else "LOCKED OUT"; tone = GOOD if win else RED
             wide = text(c, head, 0, 0, 12, None, bold=True)[0] + 10 + text(c, note, 0, 0, 10, None)[0]; x = (W - wide) / 2
             x += text(c, head, x, 448, 12, tone, bold=True)[0] + 10; text(c, note, x, 450.5, 10)
             self.buttons(c, [("Next level" if win else "Try again", "Enter", self.again, True)])
         else:
             x = 74
-            for mark, tint, label in (("◎", TEAL, "goal"), ("◆", YELLOW, "bonus"), ("✕", RED, "firewall")):
+            for mark, tint, label in (("◎", GOOD, "goal"), ("◆", YELLOW, "bonus"), ("✕", RED, "firewall")):
                 x += text(c, mark, x, 450, 10, tint, font="DejaVu Sans")[0] + 5; x += text(c, label, x, 450.5, 9, DIM)[0] + 16
             text(c, "arrows or drag", W - 74, 450.5, 9, DIM, align=1)
             self.buttons(c, [("Undo", "⌫", self.undo, False), ("Start over", "R", self.restart, False), ("New", "N", self.again, False)])
@@ -275,12 +275,12 @@ class ChessPanel(Panel):
     def after(self, answer, dropped=False):
         if not dropped: self.moved()
         if answer == "good":
-            if not self.showing: self.comment, self.tone = self.host.line("good"), TEAL
+            if not self.showing: self.comment, self.tone = self.host.line("good"), GOOD
             self.host.later(550, self.opponent)
         else:
             self.result = "win"; clean = not self.z.hints and not self.z.mistakes
             self.gain = self.host.finished("shown" if self.showing else "chesswin", puzzle=self.z.ident, clean=clean)
-            self.comment = "That's how it goes. Next one's yours!" if self.showing else self.host.line("chesswin"); self.tone = TEAL
+            self.comment = "That's how it goes. Next one's yours!" if self.showing else self.host.line("chesswin"); self.tone = GOOD
 
     def hint(self):
         if self.result or not self.z.my_turn or self.showing: return
@@ -346,7 +346,7 @@ class ChessPanel(Panel):
 
     def draw(self, c):
         z, S, now = self.z, self.S, time.time(); side = "White" if z.white else "Black"
-        self.frame(c, TEAL if self.result else BLUE)
+        self.frame(c, GOOD if self.result else ICE)
         themes = [THEMES.get(t, t) for t in z.themes]
         title = "Solved!" if self.result and not self.showing else "Solution" if self.showing else f"Find the best move for {side}"
         text(c, title, 20, 46, 13, bold=True)
@@ -354,7 +354,7 @@ class ChessPanel(Panel):
         text(c, f"Your rating {self.rating + self.gain}{gain}  ·  puzzle {z.rating}" + (f"  ·  {', '.join(themes[:2])}" if self.result and themes else ""), 20, 68, 9.5, DIM)
         for i in range(len(z.line) // 2):                              # one dot per move you have to find
             x = W - 26 - (len(z.line) // 2 - 1 - i) * 16; done = z.done // 2 > i
-            oval(c, x, 57, 5, 5); fill(c, TEAL if done else TILE)
+            oval(c, x, 57, 5, 5); fill(c, GOOD if done else TILE)
         last = [chessboard.square(z.last[i:i + 2]) for i in (0, 2)] if z.last else []
         targets = {chessboard.square(m[2:4]) for m in z.pos.moves(z.picked)} if z.picked and z.my_turn else ()
         check = next(s for s, p in z.pos.at.items() if p == ("K" if z.pos.white else "k")) if z.pos.check() else None
@@ -362,17 +362,17 @@ class ChessPanel(Panel):
         if self.slide and now - self.slide[1] < .2: moving = chessboard.square(self.slide[0][2:4])
         for sq in ((f, r) for f in range(8) for r in range(8)):
             x, y = self.corner(sq); light = sum(sq) % 2; box = (x, y, S, S)
-            c.rectangle(*box); fill(c, (.62, .71, .73) if light else (.29, .42, .46))
+            c.rectangle(*box); fill(c, (.78, .84, .87) if light else (.34, .45, .52))
             if sq in last: c.rectangle(*box); fill(c, YELLOW, .42)
-            if sq == z.picked: c.rectangle(*box); fill(c, TEAL, .75)
+            if sq == z.picked: c.rectangle(*box); fill(c, ICE, .75)
             if sq == check: oval(c, x + S / 2, y + S / 2, S / 2 - 1, S / 2 - 1); fill(c, RED, .85)
             if self.bad and self.bad[0] == sq and now - self.bad[1] < .6: c.rectangle(*box); fill(c, RED, 1 - (now - self.bad[1]) / .6)
-            ink = (.29, .42, .46) if light else (.62, .71, .73)          # a-h and 1-8 along the edge
+            ink = (.34, .45, .52) if light else (.78, .84, .87)          # a-h and 1-8 along the edge
             if y > self.Y + 6.5 * S: text(c, "abcdefgh"[sq[0]], x + S - 3, y + S - 14, 7.5, ink, bold=True, align=1)
             if x < self.X + S / 2: text(c, str(sq[1] + 1), x + 3, y + 1, 7.5, ink, bold=True)
-            if sq in targets and sq in z.pos.at: oval(c, x + S / 2, y + S / 2, S / 2 - 3, S / 2 - 3); c.set_source_rgba(*TEAL, .95); c.set_line_width(3.5); c.stroke()
+            if sq in targets and sq in z.pos.at: oval(c, x + S / 2, y + S / 2, S / 2 - 3, S / 2 - 3); c.set_source_rgba(*GOOD, .95); c.set_line_width(3.5); c.stroke()
             if sq in z.pos.at and sq != moving: self.piece(c, z.pos.at[sq], x, y, alpha=.3 if self.drag and self.drag[0] == sq else 1)
-            if sq in targets and sq not in z.pos.at: oval(c, x + S / 2, y + S / 2, 6.5, 6.5); fill(c, (.05, .35, .32), .85)
+            if sq in targets and sq not in z.pos.at: oval(c, x + S / 2, y + S / 2, 6.5, 6.5); fill(c, (.16, .30, .13), .85)
             if (sq in targets and sq == over) or (self.keys and sq == z.cursor and not self.result):
                 c.rectangle(x + 1.5, y + 1.5, S - 3, S - 3); c.set_source_rgb(1, 1, 1); c.set_line_width(2.5); c.stroke()
         if moving and moving in z.pos.at:

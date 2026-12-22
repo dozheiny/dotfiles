@@ -1,10 +1,13 @@
-@define-color bg      rgba(14, 20, 22, 0.55);
-@define-color border  rgba(219, 229, 231, 0.14);
-@define-color fg      #dbe5e7;
-@define-color muted   #6b7f86;
-@define-color accent  #5ec4b6;
+/* Snowy night: near-black, snow white and one ice blue accent */
+@define-color bg      rgba(16, 20, 23, 0.90);
+@define-color raised  rgba(228, 235, 238, 0.09);
+@define-color border  rgba(228, 235, 238, 0.10);
+@define-color fg      #e4ebee;
+@define-color muted   #8a979e;
+@define-color accent  #9cc3d5;
+@define-color ink     #14181b;
 @define-color red     #e5737a;
-@define-color yellow  #e8c27a;
+@define-color yellow  #e3c078;
 
 * {
     font-family: "JetBrainsMono Nerd Font", "Vazirmatn", sans-serif;
@@ -17,86 +20,88 @@
     margin: 0;
 }
 
-window#waybar {
-    background: transparent;
-    color: @fg;
-}
+window#waybar { background: transparent; color: @fg; }
 
-tooltip {
-    background: rgba(14, 20, 22, 0.92);
-    border: 1px solid @border;
-    border-radius: 10px;
-}
+tooltip { background: rgba(16, 20, 23, 0.96); border: 1px solid @border; border-radius: 12px; }
 tooltip label { color: @fg; padding: 4px; }
 
-/* Pills — same idea as your old bar: soft outline, grows on hover */
+/* Islands */
+#custom-claude,
 #workspaces,
-#mpris,
+#custom-cat,
+#custom-music,
 #clock,
 #tray,
-#custom-cat,
-#custom-dnd,
-#idle_inhibitor,
-#language,
-#cpu,
-#memory,
-#bluetooth,
-#pulseaudio,
-#battery,
+#toggles,
+#load,
+#devices,
 #custom-power {
-    background: @bg;
+    background-color: @bg;
     border: 1px solid @border;
-    border-radius: 999px;
-    padding: 0 12px;
+    border-radius: 11px;
     color: @fg;
-    transition: all 250ms cubic-bezier(0.23, 1, 0.32, 1);
+    transition: background-color 200ms, border-color 200ms, color 200ms;
 }
+#custom-claude, #custom-cat, #custom-music, #clock, #tray, #custom-power { padding: 0 12px; }
 
-#mpris:hover,
-#clock:hover,
-#custom-dnd:hover,
-#idle_inhibitor:hover,
-#language:hover,
-#cpu:hover,
-#memory:hover,
-#bluetooth:hover,
-#pulseaudio:hover,
-#battery:hover {
-    border-color: alpha(@accent, 0.6);
-    padding: 0 16px;
+/* Modules inside an island: only the colour changes on hover, so nothing moves */
+#language, #custom-dnd, #idle_inhibitor, #cpu, #memory, #bluetooth, #pulseaudio, #battery {
+    margin: 3px;
+    padding: 0 9px;
+    border-radius: 8px;
+    transition: background-color 200ms, color 200ms;
 }
+#language:hover, #custom-dnd:hover, #idle_inhibitor:hover, #cpu:hover,
+#memory:hover, #bluetooth:hover, #pulseaudio:hover, #battery:hover { background-color: @raised; }
+#custom-cat:hover, #custom-music:hover, #clock:hover { border-color: alpha(@accent, 0.7); }
 
-/* Workspaces */
-#workspaces { padding: 0 6px; }
+/* Claude */
+/* As wide as its longest word, so the workspaces never move */
+#custom-claude { color: @accent; font-weight: 700; min-width: 116px; }
+#custom-claude:hover { border-color: @accent; }
+#custom-claude.none { color: @muted; }
+#custom-claude.working { background-color: rgba(30, 46, 56, 0.92); border-color: alpha(@accent, 0.5); color: #cfe4ed; }
+#custom-claude.done { background-color: @accent; border-color: @accent; color: @ink; }
 
+/* Workspaces: the one you are on is filled */
+#workspaces { padding: 0 3px; }
 #workspaces button {
-    color: @muted;
-    padding: 0 6px;
+    margin: 3px 1px;
+    padding: 0 9px;
+    border-radius: 8px;
+    color: @fg;
     background: transparent;
-    transition: all 250ms cubic-bezier(0.23, 1, 0.32, 1);
+    transition: background-color 200ms, color 200ms;
 }
-#workspaces button:hover { color: @fg; background: transparent; box-shadow: none; }
-#workspaces button.active { color: @accent; }
-#workspaces button.urgent { color: @red; }
+#workspaces button.empty { color: alpha(@muted, 0.75); }
+#workspaces button:hover { background: @raised; box-shadow: none; text-shadow: none; }
+#workspaces button.visible { background: @raised; }
+#workspaces button.active { background: @accent; color: @ink; font-weight: 700; }
+#workspaces button.urgent { background: @red; color: @ink; }
 
-#clock { font-weight: 700; }
+#clock { font-family: "Noto Serif", "Vazirmatn", serif; font-size: 14px; padding: 0 16px; }
 
-#custom-power { padding: 0 14px 0 12px; }
-#custom-power:hover { color: @red; border-color: alpha(@red, 0.6); }
+#custom-power { color: @muted; }
+#custom-power:hover { color: @red; border-color: alpha(@red, 0.7); }
+
+/* Battery level, drawn as a fill */
+#battery.critical { background-image: linear-gradient(to right, alpha(@red, 0.30) 10%, transparent 10%); }
+#battery.warning { background-image: linear-gradient(to right, alpha(@yellow, 0.30) 20%, transparent 20%); }
+#battery.l30 { background-image: linear-gradient(to right, alpha(@accent, 0.30) 30%, transparent 30%); }
+#battery.l40 { background-image: linear-gradient(to right, alpha(@accent, 0.30) 40%, transparent 40%); }
+#battery.l50 { background-image: linear-gradient(to right, alpha(@accent, 0.30) 50%, transparent 50%); }
+#battery.l60 { background-image: linear-gradient(to right, alpha(@accent, 0.30) 60%, transparent 60%); }
+#battery.l70 { background-image: linear-gradient(to right, alpha(@accent, 0.30) 70%, transparent 70%); }
+#battery.l80 { background-image: linear-gradient(to right, alpha(@accent, 0.30) 80%, transparent 80%); }
+#battery.l90 { background-image: linear-gradient(to right, alpha(@accent, 0.30) 90%, transparent 90%); }
+#battery.l100 { background-image: linear-gradient(to right, alpha(@accent, 0.30) 100%, transparent 100%); }
+#battery.charging { color: #cfe4ed; }
+#battery.warning:not(.charging) { color: @yellow; }
+#battery.critical:not(.charging) { color: @red; }
 
 /* States */
-#cpu.critical,
-#memory.critical,
-#battery.critical:not(.charging) { color: @red; }
-#battery.warning:not(.charging) { color: @yellow; }
-#battery.charging { color: @accent; }
-#pulseaudio.muted { color: @muted; }
-#mpris.paused { color: @muted; }
-#custom-cat.nap { color: @muted; }
-#custom-cat.happy { color: @accent; }
-#custom-cat.busy { color: @yellow; }
-#custom-cat.panic,
-#custom-cat.hungry { color: @red; }
-#custom-dnd.paused { color: @yellow; }
-#idle_inhibitor { color: @muted; }
-#idle_inhibitor.activated { color: @accent; }
+#cpu.critical, #memory.critical { color: @red; }
+#pulseaudio.muted, #custom-music.paused, #custom-cat.nap, #idle_inhibitor { color: @muted; }
+#idle_inhibitor.activated, #custom-cat.happy { color: @accent; }
+#custom-cat.busy, #custom-dnd.paused { color: @yellow; }
+#custom-cat.panic, #custom-cat.hungry { color: @red; }
