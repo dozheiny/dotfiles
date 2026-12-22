@@ -34,10 +34,12 @@ tooltip label { color: @fg; padding: 4px; }
 #mpris,
 #clock,
 #tray,
+#custom-cat,
+#custom-dnd,
+#idle_inhibitor,
 #language,
 #cpu,
 #memory,
-#network,
 #bluetooth,
 #pulseaudio,
 #battery,
@@ -52,10 +54,11 @@ tooltip label { color: @fg; padding: 4px; }
 
 #mpris:hover,
 #clock:hover,
+#custom-dnd:hover,
+#idle_inhibitor:hover,
 #language:hover,
 #cpu:hover,
 #memory:hover,
-#network:hover,
 #bluetooth:hover,
 #pulseaudio:hover,
 #battery:hover {
@@ -87,6 +90,13 @@ tooltip label { color: @fg; padding: 4px; }
 #battery.critical:not(.charging) { color: @red; }
 #battery.warning:not(.charging) { color: @yellow; }
 #battery.charging { color: @accent; }
-#pulseaudio.muted,
-#network.disconnected { color: @muted; }
+#pulseaudio.muted { color: @muted; }
 #mpris.paused { color: @muted; }
+#custom-cat.nap { color: @muted; }
+#custom-cat.happy { color: @accent; }
+#custom-cat.busy { color: @yellow; }
+#custom-cat.panic,
+#custom-cat.hungry { color: @red; }
+#custom-dnd { color: @yellow; }
+#idle_inhibitor { color: @muted; }
+#idle_inhibitor.activated { color: @accent; }
